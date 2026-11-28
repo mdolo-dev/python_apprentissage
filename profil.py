@@ -8,5 +8,6 @@ Foot['but'] +=4
 print (Foot)
 Foot['but'] =+5
 print (Foot)
-Foot ['but'] += 10
+Foot ['but'] += 15
 print ( Foot)
+print ("j'apprend à utliser git")
