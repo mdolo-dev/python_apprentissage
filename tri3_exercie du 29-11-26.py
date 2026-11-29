@@ -4,4 +4,5 @@ Le_max = max(liste_à_trier)
 liste_trier.append(Le_max)
 Le_max = max(liste_à_trier)
 liste_trier.append(Le_max)
-
+Le_max = max (liste_à_trier)
+liste_trier.append(Le_max)
