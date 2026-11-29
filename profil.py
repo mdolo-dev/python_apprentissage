@@ -6,8 +6,9 @@ tel['adou'] = 5403
 Foot= {'but': 5, 'nom': 'Mamadou', 'poste': 'Ag'}
 Foot['but'] +=4
 print (Foot)
-Foot['but'] =+5
+Foot['but'] +=5
 print (Foot)
 Foot ['but'] += 15
 print ( Foot)
 print ("j'apprend à utliser git")
+    
