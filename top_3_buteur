@@ -2,15 +2,15 @@ joueurs={"Mbappe": 28,"Haaland": 31, "Kane": 29, "Vinicius": 21, "Salah": 24,"Be
 Top_3=[]
 
 meilleur_buteur1=max(joueurs, key=joueurs.get)
-top_3.append(meilleur_buteur1)
-joueurs.remove(meilleur_buteur1)
+Top_3.append(meilleur_buteur1)
+del joueurs[meilleur_buteur1]
 
 meilleur_buteur2=max(joueurs, key=joueurs.get)
-top_3.append(meilleur_buteur2)
-joueurs.remove(meilleur_buteur2)
+Top_3.append(meilleur_buteur2)
+del joueurs[meilleur_buteur2]
 
 meilleur_buteur3=max(joueurs, key=joueurs.get)
-top_3.append(meilleur_buteur3)
+Top_3.append(meilleur_buteur3)
 
-print (f'le meilleur buteur est, meilleur_buteur1')
-print (f'Le top 3 est, top_3')
+print (f'le meilleur buteur est', Top_3[0])
+print (f'Le top 3 est', Top_3)
