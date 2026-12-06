@@ -22,12 +22,36 @@ def Tableau_buteur (donnees):
 
         able.add_row(meilleur_buteur, str(meilleur_score))
     console.print(able)
-      
+
+
+
+def top_3 (donnees):
+    console=Console()
+    table=Table(title='Le top 3')
+    table.add_column('joueurs')
+    table.add_column('buts')
+    classement=[]
+    restant=[]
+    deja_place=[]
+    while len(classement) < 3:
+        restant=[joueur for joueur in donnees if joueur not in deja_place]
+        Joueur_placé=max(restant, key=lambda joueur: donnees[joueur])
+        deja_place.append(Joueur_placé)
+        but_du_joueur=donnees[Joueur_placé]
+        classement.append(Joueur_placé)
+
+
+        table.add_row(Joueur_placé, str(but_du_joueur))
+    console.print(table)
+    return(classement)
+
 
           
 if __name__== '__main__':
     Tableau_buteur(Joueurs)
-
+    resultat_top_3 = top_3(Joueurs)
+    assert resultat_top_3 == ["joueur E", "joueur D", "joueur C"]
+             
                 
 
 
