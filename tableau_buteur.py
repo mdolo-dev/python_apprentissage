@@ -1,43 +1,37 @@
 from rich.console import Console
 from rich.table import Table
 
-buteurs = {
-    "joueur A": 15,
-    "joueur B": 10,
-    "joueur C": 5,
-    "joueur D": 20,
-    "joueur E": 8,
-}
+Joueurs = { 'joueur A':12, 
+           'joueur B':15,
+           'joueur C':18,
+           'joueur D':20,
+           'joueur E':25,}
+
+def Tableau_buteur (donnees):
+    console=Console()
+    able=Table(title='Classement des buteurs')
+    able.add_column('Joueurs')
+    able.add_column('buts')
+    deja_place=[]
+    restant=[]
+    while len(deja_place) < len(donnees) :
+        restant=[joueur for joueur in donnees if joueur not in deja_place ]
+        meilleur_buteur=max(restant, key=lambda joueur: donnees[joueur])
+        meilleur_score = donnees[meilleur_buteur]
+        deja_place.append(meilleur_buteur)
+
+        able.add_row(meilleur_buteur, str(meilleur_score))
+    console.print(able)
+      
+
+          
+if __name__== '__main__':
+    Tableau_buteur(Joueurs)
+
+                
 
 
-def afficher_classement(donnees):
-    # On fait une copie pour ne pas abîmer le dictionnaire original
-    restants = dict(donnees)
-    tries = []
-
-    # Tant qu'il reste des joueurs, on cherche le maximum actuel
-    while len(restants) > 0:
-        meilleur_joueur = None
-        meilleur_score = None
-
-        for joueur, buts in restants.items():
-            if meilleur_score is None or buts > meilleur_score:
-                meilleur_score = buts
-                meilleur_joueur = joueur
-
-        tries.append((meilleur_joueur, meilleur_score))
-        del restants[meilleur_joueur]
-
-    console = Console()
-    tableau = Table(title="Tableau des buteurs")
-    tableau.add_column("Joueur")
-    tableau.add_column("Buts")
-
-    for joueur, buts in tries:
-        tableau.add_row(joueur, str(buts))
-
-    console.print(tableau)
+              
 
 
-if __name__ == "__main__":
-    afficher_classement(buteurs)
+
