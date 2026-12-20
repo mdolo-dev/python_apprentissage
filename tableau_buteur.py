@@ -14,15 +14,17 @@ def Tableau_buteur (donnees):
     able.add_column('buts')
     deja_place=[]
     restant=[]
+    classement=[]
     while len(deja_place) < len(donnees) :
         restant=[joueur for joueur in donnees if joueur not in deja_place ]
         meilleur_buteur=max(restant, key=lambda joueur: donnees[joueur])
         meilleur_score = donnees[meilleur_buteur]
         deja_place.append(meilleur_buteur)
+        classement.append(meilleur_buteur)
 
         able.add_row(meilleur_buteur, str(meilleur_score))
     console.print(able)
-    return(able)
+    return(classement)
 
 
 def top_3 (donnees):
@@ -51,7 +53,9 @@ if __name__== '__main__':
     Tableau_buteur(Joueurs)
     resultat_top_3 = top_3(Joueurs)
     assert resultat_top_3 == ["joueur E", "joueur D", "joueur C"]
-             
+    assert top_3(Joueurs) == ["joueur E", "joueur D", "joueur C"]
+    
+
                 
 
 
