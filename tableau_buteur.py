@@ -5,13 +5,13 @@ Joueurs = { 'joueur A':12,
            'joueur B':15,
            'joueur C':18,
            'joueur D':20,
-           'joueur E':25,}
+           'joueur E':25,} 
 
 def Tableau_buteur (donnees):
     console=Console()
-    able=Table(title='Classement des buteurs')
-    able.add_column('Joueurs')
-    able.add_column('buts')
+    table=Table(title='Classement des buteurs')
+    table.add_column('Joueurs')
+    table.add_column('buts')
     deja_place=[]
     restant=[]
     classement=[]
@@ -22,8 +22,8 @@ def Tableau_buteur (donnees):
         deja_place.append(meilleur_buteur)
         classement.append(meilleur_buteur)
 
-        able.add_row(meilleur_buteur, str(meilleur_score))
-    console.print(able)
+        table.add_row(meilleur_buteur, str(meilleur_score))
+    console.print(table)
     return(classement)
 
 
@@ -35,15 +35,18 @@ def top_3 (donnees):
     classement=[]
     restant=[]
     deja_place=[]
-    while len(classement) < 3:
-        restant=[joueur for joueur in donnees if joueur not in deja_place]
-        Joueur_placé=max(restant, key=lambda joueur: donnees[joueur])
-        deja_place.append(Joueur_placé)
-        but_du_joueur=donnees[Joueur_placé]
-        classement.append(Joueur_placé)
+    if len(donnees) < 3:
+        console.print("Il n'y a pas assez de joueurs pour établir un top 3.")
+    else:
+        while len(classement) < 3:
+             restant=[joueur for joueur in donnees if joueur not in deja_place]
+             Joueur_placé=max(restant, key=lambda joueur: donnees[joueur])
+             deja_place.append(Joueur_placé)
+             but_du_joueur=donnees[Joueur_placé]
+             classement.append(Joueur_placé)
 
 
-        table.add_row(Joueur_placé, str(but_du_joueur))
+             table.add_row(Joueur_placé, str(but_du_joueur))
     console.print(table)
     return(classement)
 
