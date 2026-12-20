@@ -22,7 +22,7 @@ def Tableau_buteur (donnees):
 
         able.add_row(meilleur_buteur, str(meilleur_score))
     console.print(able)
-
+    return(able)
 
 
 def top_3 (donnees):
