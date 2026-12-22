@@ -12,5 +12,5 @@ del joueurs[meilleur_buteur2]
 meilleur_buteur3=max(joueurs, key=joueurs.get)
 Top_3.append(meilleur_buteur3)
 
-print (f'le meilleur buteur est', Top_3[0])
-print (f'Le top 3 est', Top_3)
+print (f'le meilleur buteur est {Top_3[0]}')
+print (f'Le top 3 est {Top_3}')
